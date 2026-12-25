@@ -1,0 +1,1072 @@
+{
+  "info": {
+    "name": "نبض المحل — API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "مجموعة طلبات واجهة برمجة تطبيق «نبض المحل» (Nabd AlMahal).\n\nالمصادقة تعتمد على جلسات PHP الأصلية فقط (كوكي PHPSESSID)؛ لذا تأكد من تفعيل «Cookie Jar» في Postman ليتم إرسال الكوكي تلقائيًا بين الطلبات. لا يُستخدم أي رأس مصادقة أو مفتاح.\n\nكل الاستجابات بصيغة JSON: { \"success\": bool, \"data\": ..., \"message\": \"نص عربي\" }.\n\nالمتغير الأساسي: {{baseUrl}} = http://localhost/nabd_almhl/backend/api"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "signup",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"أحمد محمد الفيتوري\",\n  \"userName\": \"owner\",\n  \"password\": \"123456\",\n  \"role\": \"Owner\",\n  \"shopName\": \"بقالة الأمانة\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/signup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "signup"
+              ]
+            },
+            "description": "إنشاء حساب جديد للمستخدم ثم بدء الجلسة تلقائيًا وتخزين بيانات المستخدم في الجلسة.\nالحقول: fullName، userName، password، role (Owner/Cashier/InventoryManager)، shopName (اختياري).\nالاستجابة المتوقعة: 201 Created مع { userId, userName, role }."
+          },
+          "response": []
+        },
+        {
+          "name": "login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userName\": \"owner\",\n  \"password\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "description": "تسجيل الدخول باسم المستخدم وكلمة المرور. عند النجاح تُعيَّن كوكي الجلسة PHPSESSID تلقائيًا وتبدأ الجلسة.\nالاستجابة المتوقعة: 200 OK مع { userId, fullName, userName, role, shopName }."
+          },
+          "response": [
+            {
+              "name": "200 OK — login success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userName\": \"owner\",\n  \"password\": \"123456\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"userId\": 1,\n    \"fullName\": \"أحمد محمد الفيتوري\",\n    \"userName\": \"owner\",\n    \"role\": \"Owner\",\n    \"shopName\": \"بقالة الأمانة\"\n  },\n  \"message\": \"تم تسجيل الدخول بنجاح\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "logout"
+              ]
+            },
+            "description": "إنهاء الجلسة الحالية وتفريغها وحذف كوكي PHPSESSID من المتصفح.\nلا يحتاج أي جسم للطلب.\nالاستجابة المتوقعة: 200 OK."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "categories_list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories"
+              ]
+            },
+            "description": "جلب تصنيفات المنتجات. يتطلب تسجيل الدخول.\nالاستجابة المتوقعة: 200 OK بمصفوفة { categoryId, categoryName }."
+          },
+          "response": [
+            {
+              "name": "200 OK — categories success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "categories"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    { \"categoryId\": 1, \"categoryName\": \"مواد غذائية\" },\n    { \"categoryId\": 2, \"categoryName\": \"مشروبات\" },\n    { \"categoryId\": 3, \"categoryName\": \"منظفات\" },\n    { \"categoryId\": 4, \"categoryName\": \"أخرى\" }\n  ],\n  \"message\": \"تم جلب التصنيفات بنجاح\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "products_list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "",
+                  "description": "بحث اختياري في اسم المنتج أو الرمز SKU أو الباركود.",
+                  "disabled": true
+                },
+                {
+                  "key": "lowStock",
+                  "value": "1",
+                  "description": "تمرير القيمة 1 لعرض المنتجات التي وصلت للحد الأدنى للمخزون فقط.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "جلب قائمة المنتجات الفعّالة مع اسم التصنيف. يتطلب تسجيل الدخول.\nفلاتر اختيارية: search، و lowStock=1.\nالاستجابة المتوقعة: 200 OK بمصفوفة المنتجات."
+          },
+          "response": []
+        },
+        {
+          "name": "products_create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"SKU-1001\",\n  \"productName\": \"سكر\",\n  \"categoryId\": 1,\n  \"unit\": \"كيس\",\n  \"costPrice\": 4.50,\n  \"sellingPrice\": 6.00,\n  \"currentStock\": 40,\n  \"minStockLevel\": 5,\n  \"barcode\": \"6210000000019\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products"
+              ]
+            },
+            "description": "إنشاء منتج جديد، متاح لدورَي Owner و InventoryManager.\nالحقول: sku، productName، unit، costPrice، sellingPrice، currentStock، minStockLevel (مطلوبة)، categoryId و barcode (اختياريان).\nتُنفَّذ العملية داخل معاملة واحدة، مع تسجيل حركة مخزون «رصيد افتتاحي» عند وجود كمية ابتدائية.\nالاستجابة المتوقعة: 201 Created مع { productId, productName, sku }، أو 422 عند تكرار الرمز SKU."
+          },
+          "response": []
+        },
+        {
+          "name": "products_update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"SKU-1001\",\n  \"productName\": \"سكر ناعم\",\n  \"categoryId\": 1,\n  \"unit\": \"كيس\",\n  \"costPrice\": 4.75,\n  \"sellingPrice\": 6.25,\n  \"minStockLevel\": 6,\n  \"barcode\": \"6210000000019\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            },
+            "description": "تحديث منتج قائم، متاح لدورَي Owner و InventoryManager.\nيُمرَّر معرّف المنتج في المسار. نفس حقول الإنشاء عدا currentStock (يُعدَّل عبر adjust_stock).\nالاستجابة المتوقعة: 200 OK مع { productId }، أو 404 إن لم يوجد المنتج، أو 422 عند تكرار الرمز SKU."
+          },
+          "response": []
+        },
+        {
+          "name": "products_delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            },
+            "description": "إيقاف المنتج (حذف منطقي: IsActive = 0)، متاح لدورَي Owner و InventoryManager.\nلا يُحذف المنتج فعليًا للحفاظ على تاريخ المبيعات المرتبط به.\nالاستجابة المتوقعة: 200 OK مع { productId } ورسالة «تم إيقاف المنتج»."
+          },
+          "response": []
+        },
+        {
+          "name": "product_adjust_stock",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"movementType\": \"IN\",\n  \"quantity\": 12,\n  \"notes\": \"توريد دفعة جديدة\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products/1/adjust_stock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "1",
+                "adjust_stock"
+              ]
+            },
+            "description": "ضبط مخزون منتج، متاح لدورَي Owner و InventoryManager.\nالحقول: movementType (IN زيادة، OUT خصم، ADJUST جرد مطلق)، quantity (> 0)، notes (اختياري).\nتُنفَّذ العملية داخل معاملة واحدة مع قفل الصف، وتُسجَّل حركة مخزون، وتُنشأ تنبيه نقص عند بلوغ الحد الأدنى.\nالاستجابة المتوقعة: 200 OK مع { productId, newStock, alertCreated }، أو 422 عند عدم كفاية الكمية."
+          },
+          "response": []
+        },
+        {
+          "name": "product_movements",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/1/movements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "1",
+                "movements"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-12-01",
+                  "description": "تاريخ البداية بصيغة YYYY-MM-DD (اختياري).",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "2026-12-31",
+                  "description": "تاريخ النهاية بصيغة YYYY-MM-DD (اختياري).",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "description": "أقصى عدد حركات (اختياري، القيمة الافتراضية 100 وبحد أقصى 500).",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "جلب سجل حركات المخزون لمنتج معيّن مع اسم المستخدم. يتطلب تسجيل الدخول.\nفلاتر اختيارية: from، to، limit.\nالاستجابة المتوقعة: 200 OK بمصفوفة { movementId, movementType, quantity, referenceType, notes, userName, movementDate }."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Sales",
+      "item": [
+        {
+          "name": "sale_create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"عميل نقدي\",\n  \"paymentMethod\": \"نقدي\",\n  \"discount\": 0,\n  \"paidAmount\": 100,\n  \"items\": [\n    { \"productId\": 1, \"quantity\": 2, \"unitPrice\": 45 },\n    { \"productId\": 5, \"quantity\": 1, \"unitPrice\": 8 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sale_create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sale_create"
+              ]
+            },
+            "description": "إنشاء فاتورة بيع جديدة للأدوار Owner و Cashier. تُنفَّذ كل الخطوات داخل معاملة واحدة: التحقق من المخزون، توليد رقم الفاتورة، حفظ الفاتورة والعناصر، خصم المخزون، تسجيل الحركات، وإنشاء تنبيهات المخزون المنخفض.\nالحقول: customerName (اختياري)، paymentMethod، discount (اختياري)، paidAmount، items[{ productId, quantity, unitPrice }].\nالاستجابة المتوقعة: 201 Created مع { saleId, invoiceNumber, total, change, lowStockAlerts }."
+          },
+          "response": []
+        },
+        {
+          "name": "sales_list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sales_list",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sales_list"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-12-01",
+                  "description": "تاريخ البداية بصيغة YYYY-MM-DD (اختياري).",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "2026-12-31",
+                  "description": "تاريخ النهاية بصيغة YYYY-MM-DD (اختياري).",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "50",
+                  "description": "أقصى عدد فواتير (اختياري، القيمة الافتراضية 50).",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "جلب الفواتير مع عدد العناصر لكل فاتورة. يتطلب تسجيل الدخول.\nفلاتر اختيارية: from، to، limit.\nالاستجابة المتوقعة: 200 OK بمصفوفة الفواتير."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dashboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dashboard"
+              ]
+            },
+            "description": "ملخص لوحة التحكم. يتطلب تسجيل الدخول.\nيُرجع: مبيعات اليوم، ربح اليوم، عدد فواتير اليوم، عدد المنتجات منخفضة المخزون، أرباح آخر 7 أيام، آخر الفواتير، والمنتجات منخفضة المخزون.\nالاستجابة المتوقعة: 200 OK."
+          },
+          "response": [
+            {
+              "name": "200 OK — dashboard success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"todaySales\": 1250.50,\n    \"todayProfit\": 320.75,\n    \"todayInvoicesCount\": 7,\n    \"lowStockCount\": 3,\n    \"weeklyProfit\": [\n      { \"dayLabel\": \"الجمعة\", \"amount\": 120.00 },\n      { \"dayLabel\": \"السبت\", \"amount\": 210.50 }\n    ],\n    \"recentSales\": [\n      { \"invoiceNumber\": \"INV-2026-0007\", \"time\": \"14:32\", \"total\": 98.00, \"itemCount\": 2 }\n    ],\n    \"lowStock\": [\n      { \"productName\": \"سكر\", \"currentStock\": 2.00, \"minStock\": 5.00, \"unit\": \"كيس\" }\n    ]\n  },\n  \"message\": \"تم جلب بيانات لوحة التحكم بنجاح\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Expenses",
+      "item": [
+        {
+          "name": "expenses_save",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expenseDate\": \"2026-12-25\",\n  \"category\": \"إيجار\",\n  \"amount\": 450,\n  \"description\": \"إيجار المحل — ديسمبر\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/expenses_save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expenses_save"
+              ]
+            },
+            "description": "حفظ مصروف جديد، متاح لدور Owner فقط.\nالحقول: expenseDate (YYYY-MM-DD)، category، amount، description (اختياري).\nالاستجابة المتوقعة: 201 Created."
+          },
+          "response": []
+        },
+        {
+          "name": "expenses_list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/expenses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expenses"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-12-01",
+                  "description": "تاريخ البداية بصيغة YYYY-MM-DD (اختياري).",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "2026-12-31",
+                  "description": "تاريخ النهاية بصيغة YYYY-MM-DD (اختياري).",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "description": "أقصى عدد مصروفات (اختياري، القيمة الافتراضية 100 وبحد أقصى 500).",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "جلب المصروفات ضمن نطاق زمني مع اسم المستخدم المُدخل، متاح لدورَي Owner و Admin.\nفلاتر اختيارية: from، to، limit.\nالاستجابة المتوقعة: 200 OK بمصفوفة { expenseId, expenseDate, category, amount, description, userName }."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "reports_summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reports/summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reports",
+                "summary"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-12-01",
+                  "description": "تاريخ البداية بصيغة YYYY-MM-DD (اختياري).",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "2026-12-31",
+                  "description": "تاريخ النهاية بصيغة YYYY-MM-DD (اختياري).",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "ملخّص التقارير في نداء واحد، متاح لدورَي Owner و Admin.\nالاستجابة المتوقعة: 200 OK مع { from, to, invoiceCount, totalSales, totalProfit, totalExpenses, netProfit, avgInvoice }."
+          },
+          "response": []
+        },
+        {
+          "name": "reports_net_profit",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reports/net_profit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reports",
+                "net_profit"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-12-01",
+                  "description": "تاريخ البداية بصيغة YYYY-MM-DD (اختياري).",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "2026-12-31",
+                  "description": "تاريخ النهاية بصيغة YYYY-MM-DD (اختياري).",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "حساب صافي الربح، متاح لدورَي Owner و Admin.\nالاستجابة المتوقعة: 200 OK مع { from, to, grossSales, cogs, grossProfit, totalExpenses, netProfit, profitMarginPercent }."
+          },
+          "response": []
+        },
+        {
+          "name": "reports_sales_by_day",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reports/sales_by_day",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reports",
+                "sales_by_day"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-12-01",
+                  "description": "تاريخ البداية بصيغة YYYY-MM-DD (اختياري).",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "2026-12-31",
+                  "description": "تاريخ النهاية بصيغة YYYY-MM-DD (اختياري).",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "مبيعات وأرباح مجمّعة حسب اليوم، متاح لدورَي Owner و Admin.\nالاستجابة المتوقعة: 200 OK بمصفوفة { date, invoiceCount, totalSales, totalProfit }."
+          },
+          "response": []
+        },
+        {
+          "name": "reports_top_products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reports/top_products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reports",
+                "top_products"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-12-01",
+                  "description": "تاريخ البداية بصيغة YYYY-MM-DD (اختياري).",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "2026-12-31",
+                  "description": "تاريخ النهاية بصيغة YYYY-MM-DD (اختياري).",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "description": "أقصى عدد منتجات (اختياري، القيمة الافتراضية 10 وبحد أقصى 100).",
+                  "disabled": true
+                },
+                {
+                  "key": "orderBy",
+                  "value": "value",
+                  "description": "ترتيب النتائج: qty (الكمية) أو value (القيمة). القيمة الافتراضية qty.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "أكثر المنتجات مبيعًا (كميةً أو قيمةً)، متاح لدورَي Owner و Admin.\nفلاتر اختيارية: from، to، limit (افتراضي 10)، orderBy (qty أو value).\nالاستجابة المتوقعة: 200 OK بمصفوفة { productId, productName, quantitySold, totalRevenue, totalProfit }."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Alerts",
+      "item": [
+        {
+          "name": "alerts_list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/alerts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "alerts"
+              ],
+              "query": [
+                {
+                  "key": "isRead",
+                  "value": "0",
+                  "description": "تمرير 0 لعرض غير المقروءة فقط، أو 1 للمقروءة. بدون القيمة تُعرض الكل.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "description": "أقصى عدد تنبيهات (اختياري، القيمة الافتراضية 100 وبحد أقصى 500).",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "جلب تنبيهات المخزون مع اسم المنتج. يتطلب تسجيل الدخول.\nفلاتر اختيارية: isRead، limit.\nالاستجابة المتوقعة: 200 OK بمصفوفة { alertId, productId, productName, alertType, message, isRead, createdAt } مرتبة تنازليًا حسب createdAt."
+          },
+          "response": []
+        },
+        {
+          "name": "alerts_count",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/alerts/count",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "alerts",
+                "count"
+              ]
+            },
+            "description": "عدد التنبيهات غير المقروءة (لعرض الشارة). يتطلب تسجيل الدخول.\nالاستجابة المتوقعة: 200 OK مع { unread }."
+          },
+          "response": []
+        },
+        {
+          "name": "alerts_read",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/alerts/1/read",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "alerts",
+                "1",
+                "read"
+              ]
+            },
+            "description": "تعليم تنبيه كمقروء (IsRead = 1، ReadAt = NOW()). يتطلب تسجيل الدخول.\nيُمرَّر معرّف التنبيه في المسار.\nالاستجابة المتوقعة: 200 OK مع { alertId }، أو 404 إن لم يوجد التنبيه."
+          },
+          "response": []
+        },
+        {
+          "name": "alerts_scan",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/alerts/scan",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "alerts",
+                "scan"
+              ]
+            },
+            "description": "فحص المنتجات الفعّالة التي بلغت الحد الأدنى وإنشاء تنبيه نقص لمن لا يملك تنبيهًا غير مقروء، متاح لدور Owner و InventoryManager و Admin.\nتُنفَّذ العملية داخل معاملة واحدة.\nالاستجابة المتوقعة: 200 OK مع { created } حيث created عدد التنبيهات المُنشأة."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "users_list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "Cashier",
+                  "description": "فلترة حسب اسم الدور (Owner/Cashier/InventoryManager/Admin) — اختياري.",
+                  "disabled": true
+                },
+                {
+                  "key": "isActive",
+                  "value": "1",
+                  "description": "تمرير 1 للنشطين أو 0 للموقوفين — اختياري.",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "أحمد",
+                  "description": "بحث في الاسم الكامل أو اسم المستخدم أو البريد الإلكتروني — اختياري.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "description": "أقصى عدد مستخدمين (افتراضي 100 وبحد أقصى 500).",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "جلب قائمة المستخدمين مع دورهم، متاح لدورَي Owner و Admin.\nفلاتر اختيارية: role، isActive، search، limit.\nمرتّبة تنازليًا حسب تاريخ الإنشاء.\nالاستجابة المتوقعة: 200 OK بمصفوفة { userId, fullName, userName, email, phone, shopName, roleId, roleName, isActive, lastLoginAt, createdAt }."
+          },
+          "response": []
+        },
+        {
+          "name": "users_roles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/roles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "roles"
+              ]
+            },
+            "description": "جلب قائمة الأدوار المتاحة من جدول roles، متاح لدورَي Owner و Admin.\nتُطابَق هذه المسارات الحرفية قبل المسار الديناميكي users/{id}.\nالاستجابة المتوقعة: 200 OK بمصفوفة { roleId, roleName }."
+          },
+          "response": []
+        },
+        {
+          "name": "users_show",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            },
+            "description": "جلب بيانات مستخدم واحد بمعرّفه، متاح لدورَي Owner و Admin.\nالاستجابة المتوقعة: 200 OK بكائن المستخدم، أو 404 برسالة «المستخدم غير موجود»."
+          },
+          "response": []
+        },
+        {
+          "name": "users_create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"سالم عبد الله\",\n  \"userName\": \"salem\",\n  \"password\": \"123456\",\n  \"role\": \"Cashier\",\n  \"email\": \"salem@example.com\",\n  \"phone\": \"0912345678\",\n  \"shopName\": \"بقالة الأمانة\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "description": "إنشاء مستخدم جديد، متاح لدورَي Owner و Admin.\nالحقول: fullName (مطلوب)، userName (3 أحرف على الأقل ومُتفرد)، password (6 أحرف على الأقل)، role (Owner/Cashier/InventoryManager/Admin)، والباقي اختياري.\nالاستجابة المتوقعة: 201 Created مع { userId, userName, role }، أو 422 عند تكرار اسم المستخدم «اسم المستخدم مستخدم بالفعل» أو عند دور غير صحيح «الدور غير صحيح»."
+          },
+          "response": []
+        },
+        {
+          "name": "users_update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"سالم عبد الله الأحمر\",\n  \"userName\": \"salem\",\n  \"role\": \"InventoryManager\",\n  \"email\": \"salem@example.com\",\n  \"phone\": \"0912345678\",\n  \"shopName\": \"بقالة الأمانة\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            },
+            "description": "تحديث بيانات مستخدم قائم، متاح لدورَي Owner و Admin. كل الحقول اختيارية (بلا كلمة المرور).\nالاستجابة المتوقعة: 200 OK مع { userId }، أو 404 إن لم يوجد المستخدم، أو 422 عند تكرار اسم المستخدم."
+          },
+          "response": []
+        },
+        {
+          "name": "users_delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            },
+            "description": "إيقاف المستخدم (حذف منطقي: IsActive = 0)، متاح لدورَي Owner و Admin.\nلا يُحذف الصف فعليًا للحفاظ على تاريخ المبيعات المرتبط بالمستخدم.\nلا يمكن إيقاف الحساب الحالي → 400 «لا يمكنك إيقاف حسابك الحالي».\nالاستجابة المتوقعة: 200 OK برسالة «تم إيقاف المستخدم»."
+          },
+          "response": []
+        },
+        {
+          "name": "users_activate",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/1/activate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "1",
+                "activate"
+              ]
+            },
+            "description": "إعادة تفعيل مستخدم موقوف (IsActive = 1)، متاح لدورَي Owner و Admin.\nالاستجابة المتوقعة: 200 OK مع { userId, isActive: true }."
+          },
+          "response": []
+        },
+        {
+          "name": "users_reset_password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"newPassword\": \"654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/1/reset_password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "1",
+                "reset_password"
+              ]
+            },
+            "description": "إعادة تعيين كلمة مرور مستخدم، متاح لدورَي Owner و Admin.\nالحقل: newPassword (6 أحرف على الأقل). تُجزّأ بكلمة BCRYPT قبل الحفظ.\nالاستجابة المتوقعة: 200 OK مع { userId }، أو 422 عند كون كلمة المرور أقل من 6 أحرف."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "console.log(\"Using cookie-based session auth — make sure Postman Cookie Jar is enabled.\");"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost/nabd_almhl/backend/api",
+      "type": "string"
+    }
+  ]
+}

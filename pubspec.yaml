@@ -1,0 +1,41 @@
+name: nabd_almahal
+description: "نبض المحل — تطبيق إدارة مبيعات وتوقّع ذكي لأصحاب المحلات."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # ترجمات وعناصر Material/Cupertino الرسمية (لدعم الاتجاه RTL والعربية).
+  flutter_localizations:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # الخطوط العربية (Cairo) — تُحمَّل عبر الشبكة مع تخزين مؤقت محلي.
+  google_fonts: ^6.2.1
+
+  # التنقّل المركزي عبر مسارات مُسمّاة مع حماية للمسارات المحميّة.
+  go_router: ^14.6.2
+
+  # حفظ أعلام الإعداد (شاهد الترحيب / رمز الدخول).
+  shared_preferences: ^2.3.4
+
+  # طبقة الشبكة: Dio + إدارة كوكيز الجلسة (PHPSESSID) عبر cookie_jar.
+  dio: ^5.7.0
+  dio_cookie_manager: ^3.1.1
+  cookie_jar: ^4.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,13 @@
+# نبض المحل - إعادة كتابة كل الطلبات إلى المتحكم الأمامي public/index.php
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # منع الوصول المباشر إلى ملفات الـ API والمكتبة الداخلية
+    RewriteRule ^core/ - [F,L]
+    RewriteRule ^api/[^/]+\.php$ - [F,L]
+
+    # توجيه ما تبقّى إلى نقطة الدخول (بمسارات لا تقابل ملفات/مجلدات فعلية)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ public/index.php [L,QSA]
+</IfModule>
