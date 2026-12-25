@@ -2,11 +2,9 @@
 
 class ApiEndpoints {
   const ApiEndpoints._();
-
-  /// مضيف الخادم (قابل للتجاوز عبر --dart-define=API_HOST=…).
   static const String host = String.fromEnvironment(
     'API_HOST',
-    defaultValue: '10.137.236.56',
+    defaultValue: 'localhost',
   );
 
   /// المسار الأساسي لكل طلبات الـ API.
