@@ -1,17 +1,36 @@
-# nabd_almahal
+# نبض المحل — Nabd AlMahal
 
-A new Flutter project.
+**نظام ذكي لإدارة وتحليل الأرباح والتنبؤ بالمبيعات**
 
-## Getting Started
+مشروع مقرر هندسة البرمجيات CS338/CS438 — جامعة طرابلس — خريف 2026
 
-This project is a starting point for a Flutter application.
+---
 
-A few resources to get you started if this is your first Flutter project:
+## 📋 عن المشروع
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+نظام ذكي لإدارة المحلات الصغيرة يساعد أصحاب المحلات على:
+- تسجيل المبيعات والفواتير
+- إدارة المخزون والتنبيه عند انخفاض الكميات
+- متابعة المصروفات وحساب صافي الأرباح
+- عرض التقارير والإحصائيات
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 🎯 حالات الاستخدام المخدومة
+
+| UC | الحالة |
+|---|---|
+| UC-01 إدارة المنتجات | ✅ كاملة |
+| UC-02 إدارة المخزون والجرد | ✅ كاملة |
+| UC-03 تسجيل عملية بيع | ✅ كاملة |
+| UC-04 تسجيل المصروفات وحساب الأرباح | ✅ كاملة |
+| UC-05 عرض التقارير | ✅ كاملة |
+| UC-06 تنبيهات انخفاض المخزون | ✅ كاملة |
+| UC-09 إدارة المستخدمين والاشتراكات | ✅ المستخدمون كامل |
+
+## 🏗️ المعمارية
+
+- **Flutter** (Android) — تطبيق الموبايل
+- **PHP 8.2** — REST API
+- **MySQL** — قاعدة البيانات
+- **JWT-less Auth** — جلسات PHP (PHPSESSID)
+
+## 📁 هيكل المشروع
